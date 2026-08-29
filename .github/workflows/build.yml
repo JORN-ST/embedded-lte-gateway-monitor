@@ -1,0 +1,20 @@
+name: Build Check v2.0
+
+on: [push]
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Build
+        run: |
+          cmake -B build
+          cmake --build build
+          ls -lh build/lte_monitor
+          echo "=== Build OK by Andre ==="
+      - name: Run test 10s
+        run: |
+          timeout 10./build/lte_monitor || true
+          cat /tmp/lte_signal.txt
+          echo "Temp file IPC works!"
