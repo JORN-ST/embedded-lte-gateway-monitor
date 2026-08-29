@@ -1,0 +1,58 @@
+l<!DOCTYPE html>
+<html>
+<head>
+<meta charset="utf-8">
+<title>Andre - LTE Monitor v2.0</title>
+<style>
+  body{font-family:monospace;background:#0f0f0f;color:#eee;margin:0;padding:20px}
+ .container{max-width:720px;margin:auto}
+ .card{background:#1e1e1e;padding:25px;border-radius:12px;margin-bottom:20px;border-left:5px solid #2ecc71;transition:0.3s}
+ .weak{border-left-color:#e74c3c}.good{border-left-color:#f1c40f}.excellent{border-left-color:#2ecc71}
+ .metric{display:flex;justify-content:space-between;padding:14px 0;border-bottom:1px solid #333}
+ .value{font-size:20px;font-weight:bold}
+  h1{color:#2ecc71} code{background:#333;padding:3px 6px;border-radius:4px}
+ .footer{text-align:center;color:#666;font-size:12px;margin-top:30px}
+  #json{background:#111;padding:15px;border-radius:8px;font-size:12px;overflow:auto;color:#0f0}
+</style>
+</head>
+<body>
+<div class="container">
+  <h1>Andre - LTE Monitor v2.0</h1>
+  <p>API: <code>/api/signal</code> | Source: <code>/tmp/lte_signal.txt</code> | JSON + fetch</p>
+
+  <div id="card" class="card">
+    <div class="metric"><b>RSSI</b><span class="value" id="rssi">--</span></div>
+    <div class="metric"><b>RSRP</b><span class="value" id="rsrp">--</span></div>
+    <div class="metric"><b>RSRQ</b><span class="value" id="rsrq">--</span></div>
+    <div class="metric"><b>Quality</b><span class="value" id="quality">--</span></div>
+    <div class="metric"><b>Last update</b><span class="value" id="time">--</span></div>
+  </div>
+
+  <div class="card">
+    <h3>Live JSON API</h3>
+    <pre id="json">Loading...</pre>
+  </div>
+
+  <div class="footer">Built by Andre | v2.0 JSON API | C++20 | 2026 comeback</div>
+</div>
+
+<script>
+async function fetchSignal(){
+  try{
+    const res = await fetch('/api/signal');
+    const data = await res.json();
+    document.getElementById('rssi').textContent = data.rssi + ' dBm';
+    document.getElementById('rsrp').textContent = data.rsrp + ' dBm';
+    document.getElementById('rsrq').textContent = data.rsrq + ' dB';
+    document.getElementById('quality').textContent = data.quality;
+    document.getElementById('quality').style.color = data.quality=='EXCELLENT'?'#2ecc71':data.quality=='GOOD'?'#f1c40f':'#e74c3c';
+    document.getElementById('card').className = 'card ' + data.quality.toLowerCase();
+    document.getElementById('time').textContent = new Date(data.timestamp*1000).toLocaleTimeString();
+    document.getElementById('json').textContent = JSON.stringify(data, null, 2);
+  }catch(e){ document.getElementById('json').textContent = 'Error: '+e; }
+}
+fetchSignal();
+setInterval(fetchSignal, 2000);
+</script>
+</body>
+</html>
