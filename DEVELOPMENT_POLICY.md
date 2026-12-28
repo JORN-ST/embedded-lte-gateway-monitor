@@ -8,4 +8,6 @@
 6. Publish the change and verify the hosted CI for the exact published revision. Never silence failures, disable required checks, skip tests to obtain a green status or claim passing results that were not observed.
 7. Close the issue only after acceptance criteria and verification pass; link the published revision and CI evidence. If required checks fail, are pending or cannot be verified, keep the issue open and explain the blocker. Where no hosted CI is configured, explicitly document the limitation and keep implementation verification work pending until an appropriate check is established.
 
+8. All releases below version 1.0.0 (including 0.x, 0.x.y and alpha/beta/RC variants) have status **Testing**. Publish them as GitHub pre-releases with a `[Testing]` prefix in the release title. Never mark them as stable or latest stable. Stable releases are permitted from 1.0.0 only after the required verification passes. Preserve existing tags and release assets when correcting release metadata.
+
 This policy applies to future changes across repository branches; it does not retroactively alter release numbers or existing history.
